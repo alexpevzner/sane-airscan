@@ -245,6 +245,7 @@ Legend:
 | Pantum BM5100ADW series            | Yes                       | Yes                       |
 | Pantum M6500W series               | Yes                       |                           |
 | Ricoh MP C3003                     | No                        | Yes<sup>[7](#note7)</sup> |
+| Ricoh SP C261SFNw                  | Yes                       | No<sup>[14](#note14)</sup>|
 | Samsung M2070 Series               | No                        | Yes                       |
 | Samsung M267x 287x Series          | No                        | Yes                       |
 | Samsung M288x Series               | No                        | Yes                       |
@@ -316,6 +317,9 @@ in the Embedded Web Server: Services->Protocol->WSD Settings->Enable WSD
 <a name="note13"><sup>[12]</sup></a>: WSD scan is disabled by default. Enable it
 in the Embedded Web Server: Network Security->Protocol->WSD Settings->Enable WSD.
 Before scanning, tap the Home icon on the device (if necessary), then select WSD.
+
+<a name="note14"><sup>[14]</sup></a>: Advertises eSCL scanning only. No
+WSD/WS-Scan service was discovered, and TCP ports 5357 and 5358 were closed.
 
 ### Distros that come with sane-airscan
 
