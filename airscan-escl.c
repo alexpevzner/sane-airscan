@@ -573,7 +573,7 @@ escl_devcaps_parse (proto_handler_escl *escl,
                 escl->quirk_localhost = true;
             } else if (!strcmp(m, "MF410 Series")) {
                 escl->quirk_check_adf_state = true;
-            } else if (!strcmp(m, "RICOH")) {
+            } else if (str_has_prefix(m, "RICOH")) {
                 /* Some RICOH devices require ScannerStatus to be
                  queried after ScanJobs and before NextDocument. Otherwise,
                  the job remains in the Pending state indefinitely.
