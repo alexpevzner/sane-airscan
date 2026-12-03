@@ -385,6 +385,16 @@ apt-get install libjpeg-dev libpng-dev libtiff5-dev
 apt-get install libsane-dev
 apt-get install gnutls-dev
 ```
+#### Install required libraries - openSUSE
+As root, execute the following commands:
+```
+zypper install gcc git make pkg-config
+zypper install avahi-devel
+zypper install libxml2-devel
+zypper install libjpeg8-devel libpng16-compat-devel libtiff-devel
+zypper install gnutls-devel
+zypper install sane-backends-devel
+```
 #### Download, build and install sane-airscan
 ```
 git clone https://github.com/alexpevzner/sane-airscan.git
