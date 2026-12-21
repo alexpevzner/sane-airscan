@@ -345,6 +345,9 @@ inifile_gets (inifile *file, char delimiter, bool linecont, bool *syntax)
                     accumulator = accumulator * 16 + inifile_hex2int(c);
                     count ++;
                 }
+                if (count == 2) {
+                    state = PRS_STRING;
+                }
             } else {
                 state = PRS_STRING;
                 inifile_ungetc(file, c);
