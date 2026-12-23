@@ -78,6 +78,7 @@ Legend:
 | Brother MFC-J485DW                 | Yes                       |                           |
 | Brother MFC-J5730DW                | Yes                       | Yes                       |
 | Brother MFC-J625DW                 | No                        | Yes                       |
+| Brother MFC-J6955DW                | Yes                       |                           |
 | Brother MFC-L2700DW                | No                        | Yes                       |
 | Brother MFC-L2710DN series         | No                        | Yes                       |
 | Brother MFC-L2710DW                | Yes                       | Yes                       |
@@ -97,6 +98,7 @@ Legend:
 | Canon imageRUNNER C3120L           | Yes                       | Yes                       |
 | Canon i-SENSYS MF4780w             | No                        | Yes<sup>[4](#note4)</sup> |
 | Canon i-SENSYS MF641C              | No                        | Yes<sup>[2](#note2)</sup> |
+| Canon i-SENSYS MF750C Series       |                           | Yes<sup>[2](#note2)</sup> |
 | Canon LiDE 300                     | Yes<sup>[3](#note3)</sup> |                           |
 | Canon LiDE 400                     | Yes<sup>[3](#note3)</sup> |                           |
 | Canon MB5100 series                | Yes                       |                           |
@@ -198,6 +200,7 @@ Legend:
 | HP LaserJet MFP M227sdn            | Yes                       |                           |
 | HP LaserJet MFP M426dw             | Yes                       |                           |
 | HP LaserJet MFP M630               | Yes                       |                           |
+| HP LaserJet Pro M148dw             | Yes                       | Yes                       |
 | HP LaserJet Pro M28a               | Yes<sup>[3](#note3)</sup> |                           |
 | HP LaserJet Pro M28w               | Yes                       | Yes                       |
 | HP LaserJet Pro M329               | Yes<sup>[9](#note3)</sup> |                           |
@@ -237,6 +240,7 @@ Legend:
 | Lexmark MC2535adwe                 | Yes                       |                           |
 | Lexmark MC3224adwe                 | Yes                       |                           |
 | Lexmark MC3326adwe                 | Yes                       |                           |
+| Lexmark MX310dn                    | Yes                       | Yes                       |
 | OKI-MB471                          | No                        | Yes                       |
 | OKI-MC332dn                        | No                        | Yes                       |
 | OKI-MC362dn                        | No                        | Yes                       |
@@ -254,6 +258,7 @@ Legend:
 | SHARP MX-3060N                     | Yes<sup>[9](#note9)</sup> |                           |
 | Xerox B205                         | Yes                       | Yes                       |
 | Xerox B215                         | Yes                       | Yes<sup>[10](#note10)</sup>|
+| Xerox B225 MFP                     | Yes                       |                           |
 | Xerox C235                         | Yes                       |                           |
 | Xerox C315                         | Yes                       | Yes                       |
 | Xerox VersaLink B405               | Yes                       |                           |
