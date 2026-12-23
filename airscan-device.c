@@ -1517,6 +1517,7 @@ device_read_next (device *dev)
     size_t          line_capacity;
     SANE_Parameters params;
     image_decoder   *decoder;
+    ID_FORMAT       format;
     int             wid, hei;
     int             skip_lines = 0;
 
@@ -1526,21 +1527,27 @@ device_read_next (device *dev)
         return SANE_STATUS_EOF;
     }
 
-    /* Guess format and choose decoder */
-    dev->proto_ctx.format_detected =
-        image_format_detect(dev->read_image->bytes, dev->read_image->size);
+    /* Guess format and choose decoder
+     *
+     * Note, dev->proto_ctx.format_detected is updated only when
+     * we have a decoder for the detected format, as device_read()
+     * uses it as index into dev->decoders[]
+     */
+    format = image_format_detect(dev->read_image->bytes, dev->read_image->size);
 
-    if (dev->proto_ctx.format_detected  == ID_FORMAT_UNKNOWN) {
+    if (format == ID_FORMAT_UNKNOWN) {
         err = eloop_eprintf("Can't detect image format");
         goto DONE;
     }
 
-    decoder = dev->decoders[dev->proto_ctx.format_detected];
+    decoder = dev->decoders[format];
     if (decoder == NULL) {
         err = eloop_eprintf("Unsupported image format \"%s\"",
-            id_format_short_name(dev->proto_ctx.format_detected));
+            id_format_short_name(format));
         goto DONE;
     }
+
+    dev->proto_ctx.format_detected = format;
 
     /* Start new image decoding */
     err = image_decoder_begin(decoder,
