@@ -1,23 +1,23 @@
 .\" generated with Ronn-NG/v0.10.1
 .\" http://github.com/apjanke/ronn-ng/tree/0.10.1
-.TH "AIRSCAN\-DISCOVER" "1" "April 2026" "" "SANE Scanner Access Now Easy"
+.TH "AIRSCAN\-DISCOVER" "1" "December 2026" "" "SANE Scanner Access Now Easy"
 .SH "NAME"
 \fBairscan\-discover\fR \- Discover sane\-airscan compatible scanners
 .SH "SYNOPSIS"
 \fBairscan\-discover [options]\fR
 .SH "DESCRIPTION"
-\fBairscan\-discover\fR is a command\-line tool to find eSCL and WSD scanners on a local network
+\fBairscan\-discover\fR is a command\-line tool to find eSCL and WSD scanners on a local network\.
 .P
 It uses Avahi to discover DNS\-SD devices and its own implementation of WS\-Discovery to discover WSD devices\.
 .P
-On success, it outputs a fragment of sane\-airscan configuration file, that can be directly added to \fB/etc/sane\.d/airscan\.conf\fR
+On success, it outputs a fragment of \fBsane\-airscan\fR(5) configuration file, that can be directly added to \fI/etc/sane\.d/airscan\.conf\fR\.
 .SH "OPTIONS"
 .TP
 \fB\-test\-fast\fR or \fB\-\-test\-fast\fR
-Fast discovery mode (see sane\-airscan(5) for details)
+Fast discovery mode (see \fBsane\-airscan\fR(5) for details)
 .TP
 \fB\-test\-auto\fR or \fB\-\-test\-auto\fR
-Automatic protocol selection (see sane\-airscan(5) for details)
+Automatic protocol selection (see \fBsane\-airscan\fR(5) for details)
 .TP
 \fB\-d\fR
 Print debug messages to console
@@ -35,6 +35,6 @@ Protocol trace
 \fBairscan\-discover\-zeroconf\.tar\fR
 Non\-textual messages, if any, saved here\. Textual (i\.e\., XML) messages included directly into the \.log file
 .SH "SEE ALSO"
-\fBsane(7), sane\-airscan(5)\fR
+\fBsane\fR(7), \fBsane\-airscan\fR(5)
 .SH "AUTHOR"
 Alexander Pevzner <pzz@apevzner\.com>
