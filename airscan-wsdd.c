@@ -814,9 +814,12 @@ wsdd_finding_get_metadata (wsdd_finding *wsdd, int ifindex, wsdd_xaddr *xaddr)
 
     log_trace(wsdd_log, "querying metadata from %s", http_uri_str(xaddr->uri));
 
-    sprintf(wsdd_buf, wsdd_get_metadata_template, u.text, wsdd->address);
+    /* Note, the address comes from the network and can be almost as long
+     * as wsdd_buf, so don't format the request there
+     */
     q = http_query_new(wsdd->http_client, http_uri_clone(xaddr->uri),
-        "POST", str_dup(wsdd_buf), "application/soap+xml; charset=utf-8");
+        "POST", str_printf(wsdd_get_metadata_template, u.text, wsdd->address),
+        "application/soap+xml; charset=utf-8");
 
     http_query_set_uintptr(q, ifindex);
     http_query_submit(q, wsdd_finding_get_metadata_callback);
