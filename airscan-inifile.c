@@ -411,8 +411,9 @@ inifile_read_finish (inifile *file, int last_char, INIFILE_RECORD rec_type)
         if (rec_type == INIFILE_VARIABLE) {
             file->record.variable = file->variable;
             file->record.value = file->value;
+        } else if (file->record.tokc == 0) {
+            file->record.type = INIFILE_SYNTAX;
         } else {
-            log_assert(NULL, file->record.tokc);
             file->record.variable = file->record.tokv[0];
             file->record.tokc --;
             if (file->record.tokc) {
