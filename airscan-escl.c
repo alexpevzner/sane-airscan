@@ -219,7 +219,7 @@ escl_devcaps_source_parse_resolutions_range (xml_rd *xml, devcaps_source *src)
         SANE_Range *range = NULL;
         if (xml_rd_node_name_match(xml, "scan:XResolution")) {
             range = &range_x;
-        } else if (xml_rd_node_name_match(xml, "scan:XResolution")) {
+        } else if (xml_rd_node_name_match(xml, "scan:YResolution")) {
             range = &range_y;
         }
 
