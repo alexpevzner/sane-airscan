@@ -61,12 +61,12 @@ format `protocol:Device Name:URL`.  The examples above could be written as
 `wsd:Kyocera WSD:http://192.168.1.102:5358/WSDScanner`.
 
 To figure out URLs of available devices, the simplest way is to
-run the supplied `airscan-discover(1)` tool on a computer connected with
+run the supplied **airscan-discover**(1) tool on a computer connected with
 scanner to the same LAN segment. On success, this program will
 dump to its standard output a list of discovered devices in a
 format suitable for inclusion into the configuration file.
 
-If running `airscan-discover(1)` on the same LAN segment as a scanner is not
+If running **airscan-discover**(1) on the same LAN segment as a scanner is not
 possible, you will have to follow a hard way. Your administrator must know
 device IP address, consult your device manual for the eSCL port, and
 the URL path component most likely is the "/eSCL", though on some
@@ -80,10 +80,10 @@ searched for in the directory specified by socket_dir (see below).  When
 connecting to the scanner, all traffic will be sent to the specified UNIX socket
 instead of a TCP connection.
 
-By default, sane-airscan treats all scanners as remote devices. This can be
+By default, **sane-airscan** treats all scanners as remote devices. This can be
 undesirable, if configuring a proxy that translates from eSCL/WSD to the SANE
-protocol, as `saned(8)` ignores any device that isn't attached locally. By
-setting `pretend-local = true`, sane-airscan can make its devices accessible
+protocol, as **saned**(8) ignores any device that isn't attached locally. By
+setting `pretend-local = true`, **sane-airscan** can make its devices accessible
 to the SANE network daemon.
 
 ## CONFIGURATION OPTIONS
@@ -218,7 +218,7 @@ project page: **https://github.com/alexpevzner/sane-airscan**
 
 ## SEE ALSO
 
-**sane(7), saned (8), scanimage(1), xsane(1), airscan-discover(1)**
+**sane**(7), **saned**(8), **scanimage**(1), **xsane**(1), **airscan-discover**(1)
 
 ## AUTHOR
 Alexander Pevzner <pzz@apevzner.com\>
