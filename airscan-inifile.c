@@ -278,7 +278,8 @@ inifile_gets (inifile *file, char delimiter, bool linecont, bool *syntax)
                     inifile_strip_trailing_space(file, &trailing_space);
                     state = PRS_SKIP_SPACE;
                 } else {
-                    inifile_ungetc(file, c);
+                    inifile_ungetc(file, c2);
+                    file->buffer = str_append_c(file->buffer, c);
                 }
             } else {
                 file->buffer = str_append_c(file->buffer, c);
