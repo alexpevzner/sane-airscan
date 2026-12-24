@@ -1994,7 +1994,7 @@ http_client_timeout (http_client *client, int timeout)
 {
     ll_node *node;
 
-    while ((node = ll_pop_beg(&client->pending)) != NULL) {
+    for (LL_FOR_EACH(node, &client->pending)) {
          http_query *q;
          q = http_query_by_ll_node(node);
          http_query_timeout(q, timeout);
