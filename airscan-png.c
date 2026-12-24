@@ -142,6 +142,7 @@ image_decoder_png_begin (image_decoder *decoder, const void *data,
     /* Setup input transformations */
     if (png->color_type == PNG_COLOR_TYPE_PALETTE) {
         png_set_palette_to_rgb(png->png_ptr);
+        png->bit_depth = 8;
     }
 
     if (png->color_type == PNG_COLOR_TYPE_GRAY && png->bit_depth < 8) {
@@ -151,6 +152,11 @@ image_decoder_png_begin (image_decoder *decoder, const void *data,
 
     if ((png->color_type & PNG_COLOR_MASK_ALPHA) != 0) {
         png_set_strip_alpha(png->png_ptr);
+    }
+
+    if (png->bit_depth == 16) {
+        png_set_strip_16(png->png_ptr);
+        png->bit_depth = 8;
     }
 
     return NULL;
@@ -182,7 +188,7 @@ image_decoder_png_get_bytes_per_pixel (image_decoder *decoder)
         bit_depth *= 3;
     }
 
-    return bit_depth / 3;
+    return bit_depth / 8;
 }
 
 /* Get image parameters
