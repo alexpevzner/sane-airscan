@@ -282,6 +282,8 @@ image_decoder_tiff_reset (image_decoder *decoder)
         tiff->jpeg_data = NULL;
         tiff->jpeg_size = 0;
     }
+
+    tiff->current_line = 0;
 }
 
 /* Get bytes count per pixel
