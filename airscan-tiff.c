@@ -227,6 +227,18 @@ image_decoder_tiff_begin (image_decoder *decoder, const void *data,
         goto FAIL;
     }
 
+    if (tiff->bytes_per_pixel != 1 && tiff->bytes_per_pixel != 3) {
+        err = ERROR("TIFF: unsupported samples per pixel");
+        goto FAIL;
+    }
+
+    uint16_t bits_per_sample = 8;
+    TIFFGetFieldDefaulted(tiff->tif, TIFFTAG_BITSPERSAMPLE, &bits_per_sample);
+    if (bits_per_sample != 8) {
+        err = ERROR("TIFF: unsupported bits per sample");
+        goto FAIL;
+    }
+
     if (!TIFFGetField(tiff->tif, TIFFTAG_IMAGEWIDTH, &tiff->image_width)) {
         err = ERROR("TIFF: can't get TIFFTAG_IMAGEWIDTH");
         goto FAIL;
