@@ -1754,7 +1754,8 @@ device_read_decode_line (device *dev)
     }
 
     filter_chain_apply(dev->read_filters,
-            dev->read_line_buf, dev->opt.params.bytes_per_line);
+            dev->read_line_buf + dev->read_skip_bytes,
+            dev->opt.params.bytes_per_line);
 
     dev->read_line_off = 0;
     dev->read_line_num ++;
