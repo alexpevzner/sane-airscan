@@ -533,6 +533,7 @@ devopt_set_source (devopt *opt, ID_SOURCE id_src, SANE_Word *info)
 
     /* Try to preserve current color mode */
     opt->colormode_emul = devopt_choose_colormode(opt, opt->colormode_emul);
+    opt->colormode_real = devopt_real_colormode(opt->colormode_emul, src);
 
     /* Try to preserve resolution */
     opt->resolution = devopt_choose_resolution(opt, opt->resolution);
