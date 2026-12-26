@@ -2441,6 +2441,7 @@ http_query_redirect (http_query *q, const char *method)
     /* Enforce redirects limit */
     q->redirect_count ++;
     if (q->redirect_count == HTTP_REDIRECT_LIMIT) {
+        http_uri_free(uri);
         return ERROR("HTTP redirect: too many redirects");
     }
 
