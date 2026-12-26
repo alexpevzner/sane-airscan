@@ -1609,7 +1609,7 @@ http_multipart_adjust_part (http_data *part)
     part->bytes = split;
 
     /* Strip CR/LF preceding next boundary, if any */
-    if (split[part->size - 2] == '\r' && split[part->size - 1] == '\n') {
+    if (part->size >= 2 && split[part->size - 2] == '\r' && split[part->size - 1] == '\n') {
         part->size -= 2;
     }
 
