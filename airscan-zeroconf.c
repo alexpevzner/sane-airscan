@@ -340,9 +340,10 @@ zeroconf_device_find_by_ident (const char *ident, ID_PROTO *proto)
 
     /* Lookup device */
     for (LL_FOR_EACH(node, &zeroconf_device_list)) {
-        device = OUTER_STRUCT(node, zeroconf_device, node_list);
-        if (device->devid == devid &&
-            !strcmp(name, zeroconf_device_name(device))) {
+        zeroconf_device *cand = OUTER_STRUCT(node, zeroconf_device, node_list);
+        if (cand->devid == devid &&
+            !strcmp(name, zeroconf_device_name(cand))) {
+            device = cand;
             break;
         }
     }
