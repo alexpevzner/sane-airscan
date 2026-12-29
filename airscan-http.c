@@ -1510,7 +1510,7 @@ http_hdr_params_parse (http_hdr *params, const char *name, const char *in)
     }
 
     if (state == STRING || state == STRING_BSLASH) {
-        return eloop_eprintf( "http %s: unterminated quoted string");
+        return eloop_eprintf( "http %s: unterminated quoted string", name);
     }
 
     return NULL;
