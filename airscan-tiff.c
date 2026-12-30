@@ -395,7 +395,7 @@ image_decoder_tiff_new (void)
 static error
 image_decoder_tiff_setup_old_jpeg (image_decoder_tiff *tiff)
 {
-    uint64_t jpeg_off, jpeg_size;
+    uint32_t jpeg_off = 0, jpeg_size = 0;
 
     /* Try TIFFTAG_JPEGIFOFFSET/TIFFTAG_JPEGIFBYTECOUNT first
      *
@@ -403,10 +403,12 @@ image_decoder_tiff_setup_old_jpeg (image_decoder_tiff *tiff)
      * if they are not present or invalid, returned value
      * for TIFFTAG_JPEGIFOFFSET will be 0
      */
-    TIFFGetField(tiff->tif, TIFFTAG_JPEGIFOFFSET, &jpeg_off);
-    TIFFGetField(tiff->tif, TIFFTAG_JPEGIFBYTECOUNT, &jpeg_size);
-
-    if (jpeg_off != 0) {
+    if (TIFFGetField(tiff->tif, TIFFTAG_JPEGIFOFFSET, &jpeg_off) &&
+        TIFFGetField(tiff->tif, TIFFTAG_JPEGIFBYTECOUNT, &jpeg_size) &&
+        jpeg_off != 0 && jpeg_size != 0 &&
+        tiff->size_file > 0 &&
+        (uint64_t) jpeg_off <= (uint64_t) tiff->size_file &&
+        (uint64_t) jpeg_size <= (uint64_t) tiff->size_file - (uint64_t) jpeg_off) {
         tiff->jpeg_data = tiff->mem_file + (size_t) jpeg_off;
         tiff->jpeg_size = (size_t) jpeg_size;
         return NULL;
