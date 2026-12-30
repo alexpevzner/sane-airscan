@@ -1195,6 +1195,7 @@ wsd_status_decode (const proto_ctx *ctx)
     /* Parse XML */
     result.err = xml_rd_begin(&xml, data->bytes, data->size, wsd_ns_rd);
     if (result.err != NULL) {
+        result.status = SANE_STATUS_IO_ERROR;
         return result;
     }
 
