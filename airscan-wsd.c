@@ -98,6 +98,13 @@ typedef struct {
      * arbitrary number.
      */
     bool          quirk_broken_ImagesToTransfer;
+
+    /* The bizhub C3350 honors the requested scan region. Its reversing
+     * ADF aligns the back of the sheet to the bottom of that region,
+     * so requesting Legal and cropping from the top loses part of
+     * the back of an A4 sheet.
+     */
+    bool          quirk_honors_scan_region;
 } proto_handler_wsd;
 
 /* Forward declarations */
@@ -607,7 +614,7 @@ wsd_devcaps_parse_configuration (proto_handler_wsd *wsd,
     for (i = 0; i < NUM_ID_SOURCE; i ++) {
         devcaps_source *src = caps->src[i];
 
-        if (src != NULL) {
+        if (src != NULL && !wsd->quirk_honors_scan_region) {
             src->min_wid_px = src->max_wid_px;
             src->min_hei_px = src->max_hei_px;
         }
@@ -690,12 +697,20 @@ wsd_devcaps_decode (const proto_ctx *ctx, devcaps *caps)
 {
     proto_handler_wsd *wsd = (proto_handler_wsd*) ctx->proto;
     http_data         *data = http_query_get_response_data(ctx->query);
+    const char        *model = ctx->devinfo->model;
     error             err;
 
     /* Setup quirks */
-    if (!strcmp(ctx->devinfo->model, "RICOH Aficio MP 201")) {
+    if (!strcmp(model, "RICOH Aficio MP 201")) {
         wsd->quirk_broken_ImagesToTransfer = true;
     }
+
+    /* Manually configured devices have a name but no model. */
+    if (*model == '\0') {
+        model = ctx->devinfo->name;
+    }
+    wsd->quirk_honors_scan_region = !strcmp(model, "bizhub C3350") ||
+        str_has_suffix(model, " bizhub C3350");
 
     /* Parse device capabilities response */
     err = wsd_devcaps_parse(wsd, caps, data->bytes, data->size);
@@ -958,10 +973,11 @@ wsd_scan_query (const proto_ctx *ctx)
         xml_wr_add_text(xml, "sca:ContentType", contenttype);
     }
 
+    /* InputMediaSize must contain the entire ScanRegion, including offsets. */
     xml_wr_enter(xml, "sca:InputSize");
     xml_wr_enter(xml, "sca:InputMediaSize");
-    xml_wr_add_uint(xml, "sca:Width", params->wid);
-    xml_wr_add_uint(xml, "sca:Height", params->hei);
+    xml_wr_add_uint(xml, "sca:Width", params->x_off + params->wid);
+    xml_wr_add_uint(xml, "sca:Height", params->y_off + params->hei);
     xml_wr_leave(xml); // sca:InputMediaSize
     xml_wr_leave(xml); // sca:InputSize
 
