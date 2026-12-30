@@ -593,6 +593,18 @@ escl_devcaps_parse (proto_handler_escl *escl,
                 escl->quirk_retry_on_410 = true;
                 escl->quirk_broken_ipv6_location = true;
                 escl->quirk_skip_cleanup = true;
+            } else if (!strcmp(m, "HUAWEI PixLab X1")) {
+                /* HUAWEI PixLab X1 (firmware M101W 2.0), platen only:
+                 * starting from the second job after power-on, the
+                 * first GET NextDocument returns HTTP 404 immediately,
+                 * while ScannerStatus reports the job as Processing /
+                 * JobScanning. Retrying NextDocument after a short
+                 * pause returns the image. Without retry the job is
+                 * deleted, the scanned image stays untransferred and
+                 * the device answers HTTP 503 to new ScanJobs until
+                 * power cycle.
+                 */
+                escl->quirk_retry_on_404 = true;
             } else if (!strcmp(m, "WorkCentre 3345")) {
                 /* Xerox WorkCentre 3345 raises the ScannerAdfJam
                  * error on attempt to scan from empty ADF.
