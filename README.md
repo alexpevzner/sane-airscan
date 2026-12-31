@@ -254,6 +254,7 @@ Legend:
 | SHARP MX-3060N                     | Yes<sup>[9](#note9)</sup> |                           |
 | Xerox B205                         | Yes                       | Yes                       |
 | Xerox B215                         | Yes                       | Yes<sup>[10](#note10)</sup>|
+| Xerox B315                         | Yes                       |                           |
 | Xerox C235                         | Yes                       |                           |
 | Xerox C315                         | Yes                       | Yes                       |
 | Xerox VersaLink B405               | Yes                       |                           |
