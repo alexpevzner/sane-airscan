@@ -60,6 +60,7 @@ typedef struct {
     bool quirk_retry_on_410;         /* Retry GET NextDocunemt on HTTP 410 */
     bool quirk_broken_ipv6_location; /* Invalid hostname in IPv6 Location: */
     bool quirk_skip_cleanup;         /* Don't cleanup after normal operations*/
+    bool quirk_landscape_rotated;    /* Landscape scans are returned rotated */
 } proto_handler_escl;
 
 /* XML namespace for XML writer
@@ -593,6 +594,8 @@ escl_devcaps_parse (proto_handler_escl *escl,
                 escl->quirk_retry_on_410 = true;
                 escl->quirk_broken_ipv6_location = true;
                 escl->quirk_skip_cleanup = true;
+            } else if (!strcmp(m, "Xerox(R) B315 MFP")) {
+                escl->quirk_landscape_rotated = true;
             } else if (!strcmp(m, "WorkCentre 3345")) {
                 /* Xerox WorkCentre 3345 raises the ScannerAdfJam
                  * error on attempt to scan from empty ADF.
@@ -810,6 +813,7 @@ escl_scan_query (const proto_ctx *ctx)
     const char              *mime = id_format_mime_name(ctx->params.format);
     const devcaps_source    *src = ctx->devcaps->src[params->src];
     bool                    duplex = false;
+    SANE_Word               hei = params->hei;
     http_query              *query;
 
     /* Prepare parameters */
@@ -844,6 +848,11 @@ escl_scan_query (const proto_ctx *ctx)
         log_internal_error(ctx->log);
     }
 
+    /* Request a square instead of landscape, the excess will be clipped */
+    if (escl->quirk_landscape_rotated) {
+        hei = math_max(hei, params->wid);
+    }
+
     /* Build scan request */
     xml_wr *xml = xml_wr_begin("scan:ScanSettings", escl_xml_wr_ns);
 
@@ -860,7 +869,7 @@ escl_scan_query (const proto_ctx *ctx)
     xml_wr_add_uint(xml, "pwg:XOffset", params->x_off);
     xml_wr_add_uint(xml, "pwg:YOffset", params->y_off);
     xml_wr_add_uint(xml, "pwg:Width", params->wid);
-    xml_wr_add_uint(xml, "pwg:Height", params->hei);
+    xml_wr_add_uint(xml, "pwg:Height", hei);
     xml_wr_leave(xml); /* pwg:ScanRegion */
     xml_wr_leave(xml); /* pwg:ScanRegions */
 
